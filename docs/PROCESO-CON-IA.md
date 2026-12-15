@@ -103,7 +103,7 @@ La IA propuso las reglas y los casos de prueba y explicó el motivo de cada uno;
 ### Decisiones
 | Decisión | Opciones | Elegida | Por qué | Fuente | Quién decide |
 |---|---|---|---|---|---|
-| `descripcion` al crear | opcional con «Sin descripción» por defecto / obligatoria | obligatoria, con `trim` y `notEmpty`; al editar opcional pero nunca vacía | es lo que hace el ejemplo de rutas del tema | `MATERIAL/fs_ft_octubre_26`, tema `03-node.js/express_validator.md`, ejemplo de rutas (hacia las líneas 190-230) | la persona |
+| `descripcion` al crear | opcional con «Sin descripción» por defecto / obligatoria | obligatoria, con `trim` y `notEmpty`; al editar opcional pero nunca vacía | es lo que hace el ejemplo de rutas del tema | tema de express-validator del curso, ejemplo de rutas | la persona |
 | Largo máximo de `descripcion` | `isLength()` / contar caracteres como `nombre` | 1000, con la misma función que `nombre` | `isLength()` no cuenta algunos caracteres como los cuenta la base | `src/routes/serviciosRoutes.js` (comentario de `cabeEn`) | propuesta de la IA aceptada |
 | Tipo de `precio` | solo `isFloat()` / exigir antes número o texto | número o texto, después `isFloat()` | `{"toString":0}` daba un 500 en HTML (comprobado); `false`, `null` y `true` ya daban 400 | prueba con la API en base `scratch_` | propuesta de la IA aceptada |
 | `escape()` | aplicarlo / no aplicarlo | no | la API contesta JSON y no pinta HTML; el dato se guarda como se escribe; escapar corresponde a quien lo pinte | el tema lo lista entre los sanitizadores, pero su ejemplo de rutas no lo usa | la persona |
